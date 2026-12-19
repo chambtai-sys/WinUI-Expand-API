@@ -1,0 +1,80 @@
+<Window x:Class="WpfSample.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WinUI Expand — WPF Sample"
+        Width="960" Height="600"
+        MinWidth="720" MinHeight="460"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="WinUI Expand — WPF" FontSize="26" FontWeight="SemiBold" />
+            <TextBlock Text="Same window, before and after one Expand() call in App.OnStartup."
+                       FontSize="14" Foreground="#666666" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- BEFORE: plain, classic WPF controls. -->
+            <Border Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="1"
+                    CornerRadius="4" Padding="16" Background="#F0F0F0">
+                <StackPanel>
+                    <TextBlock Text="Before — classic WPF" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock Text="Stock controls, stock chrome, no backdrop."
+                               Foreground="#666666" Margin="0,4,0,16" TextWrapping="Wrap" />
+                    <Button x:Name="ClassicButton" Content="Classic button" Width="160"
+                            HorizontalAlignment="Left" Click="ClassicButton_Click" />
+                    <TextBox Text="Classic text box" Margin="0,12,0,0" />
+                    <CheckBox Content="Classic check box" Margin="0,12,0,0" />
+                    <TextBlock x:Name="BeforeStatus" Margin="0,16,0,0" Foreground="#666666"
+                               Text="Not clicked yet." />
+                </StackPanel>
+            </Border>
+
+            <!-- AFTER: Fluent-styled surface + XAML Island host placeholder. -->
+            <Border Grid.Column="2" BorderBrush="#D0D0D0" BorderThickness="1"
+                    CornerRadius="8" Padding="16" Background="#FAFAFA">
+                <StackPanel>
+                    <TextBlock Text="After — WinUI Expand" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock Text="Fluent theme (system), Mica backdrop, XAML Islands enabled."
+                               Foreground="#666666" Margin="0,4,0,16" TextWrapping="Wrap" />
+                    <Button x:Name="FluentButton" Content="Fluent accent button" Width="180"
+                            HorizontalAlignment="Left" Background="#0067C0" Foreground="White"
+                            BorderThickness="0" Padding="12,6" Click="FluentButton_Click" />
+
+                    <!-- Island host placeholder: a real WinUI control tree
+                         (e.g. a WinUI Button / NavigationView) mounts inside
+                         this Border once AddXamlIslands() has run. It is a
+                         plain placeholder here so the sample stays minimal
+                         and does not need the Windows App SDK XAML types. -->
+                    <Border x:Name="IslandHost" Margin="0,16,0,0" Height="150"
+                            BorderBrush="#0067C0" BorderThickness="1" CornerRadius="8"
+                            Background="#EFF6FC">
+                        <TextBlock Text="XAML Island host placeholder&#x0a;WinUI controls mount here"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   TextAlignment="Center" Foreground="#33526B" />
+                    </Border>
+
+                    <TextBlock x:Name="AfterStatus" Margin="0,16,0,0" Foreground="#666666"
+                               Text="Not clicked yet." />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Margin="0,16,0,0" Padding="12,8"
+                Background="#F5F5F5" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4">
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap"
+                       Text="ExpandResult: (pending)" />
+        </Border>
+    </Grid>
+</Window>

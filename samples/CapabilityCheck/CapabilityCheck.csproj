@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Deliberately net8.0, not net8.0-windows: this sample only uses the
+         platform-neutral capability logic, so it builds and runs anywhere
+         (Windows, Linux, macOS) and simply reports "unsupported" off Windows. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CapabilityCheck</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Published package. For in-repo development you can swap this for a
+         ProjectReference to the core project instead. -->
+    <PackageReference Include="WinUIExpand.Core" Version="0.1.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Pure-logic core: options, capability detection, planning, validation.
+    No Windows dependencies on purpose — this project builds and its tests run
+    on any OS (Linux/macOS/Windows). All OS interaction lives in WinUIExpand.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>WinUIExpand</RootNamespace>
+    <AssemblyName>WinUIExpand.Core</AssemblyName>
+    <IsPackable>true</IsPackable>
+    <PackageId>WinUIExpand.Core</PackageId>
+    <Description>Pure-logic core for WinUI Expand API: options, Windows capability detection, expansion planning and validation. Helps developers add WinUI 3 / XAML Islands / Fluent styling to existing Win32, WPF and WinForms apps.</Description>
+    <PackageTags>winui;winui3;xaml-islands;fluent;wpf;winforms;win32</PackageTags>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Windows library: the fluent API, XAML Islands hosting helpers, Fluent
+    theming and DWM backdrops. Builds on Windows (windows-latest CI); the
+    pure logic it relies on lives in WinUIExpand.Core and builds anywhere.
+
+    Consumers: target net8.0-windows10.0.17763.0 or later, pick a real
+    platform (x64/ARM64/x86 — WinUI does not support AnyCPU apps), and make
+    sure the Windows App SDK runtime is available to your app (packaged,
+    self-contained, or bootstrapped). This library cannot force-convert a
+    closed/third-party app; it expands WinUI into an app you own and rebuild.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>WinUIExpand</RootNamespace>
+    <AssemblyName>WinUIExpand</AssemblyName>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <IsPackable>true</IsPackable>
+    <PackageId>WinUIExpand</PackageId>
+    <Description>Fluent API to expand WinUI 3 / XAML Islands / Fluent styling into existing Win32, WPF and WinForms apps you own — incrementally, with honest capability detection and graceful degradation on older Windows builds.</Description>
+    <PackageTags>winui;winui3;xaml-islands;fluent;mica;wpf;winforms;win32</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WinUIExpand.Core\WinUIExpand.Core.csproj" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.*" />
+  </ItemGroup>
+
+</Project>

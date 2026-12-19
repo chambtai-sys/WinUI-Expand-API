@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Deliberately net8.0 with no Windows-only dependencies: the CLI is
+         pure logic (OS/build detection, project sniffing, scaffolding), so
+         it builds and runs on Linux and macOS as well as Windows. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>WinUIExpand.Cli</RootNamespace>
+    <AssemblyName>winui-expand</AssemblyName>
+    <Version>0.1.0</Version>
+    <Description>WinUI Expand CLI: check capabilities, scaffold integration, diagnose setup.</Description>
+  </PropertyGroup>
+
+</Project>
