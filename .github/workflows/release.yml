@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build and pack
+        run: |
+          msbuild WinUIExpand.sln /t:Restore /p:Configuration=Release
+          msbuild WinUIExpand.sln /p:Configuration=Release "/p:Platform=Any CPU"
+          dotnet pack src/WinUIExpand.Core/WinUIExpand.Core.csproj -c Release -o artifacts --no-build
+          dotnet pack src/WinUIExpand/WinUIExpand.csproj -c Release -o artifacts --no-build
+          dotnet publish tools/winui-expand/winui-expand.csproj -c Release -o artifacts/cli
+          Compress-Archive -Path artifacts/cli/* -DestinationPath artifacts/winui-expand-cli.zip
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if (gh release view $tag 2>$null) { gh release upload $tag artifacts/*.nupkg artifacts/winui-expand-cli.zip --clobber }
+          else { gh release create $tag artifacts/*.nupkg artifacts/winui-expand-cli.zip --title "WinUI Expand API $tag" --generate-notes }
