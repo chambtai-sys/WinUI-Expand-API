@@ -22,6 +22,8 @@
     <EnableMsixTooling>false</EnableMsixTooling>
     <EnablePriGen>false</EnablePriGen>
     <WinAppSdkPriGenEnabled>false</WinAppSdkPriGenEnabled>
+    <AppxGeneratePriEnabled>false</AppxGeneratePriEnabled>
+    <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
     <IsPackable>true</IsPackable>
     <PackageId>WinUIExpand</PackageId>
     <Description>Fluent API to expand WinUI 3 / XAML Islands / Fluent styling into existing Win32, WPF and WinForms apps you own — incrementally, with honest capability detection and graceful degradation on older Windows builds.</Description>
