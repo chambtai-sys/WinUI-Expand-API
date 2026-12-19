@@ -137,8 +137,8 @@ public class AccentColorTests
         Assert.False(black.IsLight);
         Assert.Equal(black, white.ContrastForeground);
         Assert.Equal(white, black.ContrastForeground);
-        // Windows blue takes white text.
-        Assert.Equal(white, AccentColor.WindowsBlue.ContrastForeground);
+        // Windows blue luminance > 0.179, so black text contrasts better (WCAG).
+        Assert.Equal(black, AccentColor.WindowsBlue.ContrastForeground);
     }
 }
 
