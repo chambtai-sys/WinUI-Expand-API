@@ -14,6 +14,11 @@
   <img alt=".NET" src="https://img.shields.io/badge/.NET-8-512BD4?style=flat-square&logo=dotnet" />
 </p>
 
+## 🎬 Trailer
+
+[![Watch the trailer](docs/trailer-poster.jpg)](docs/trailer.mp4)
+
+
 > **Status: 0.1.0 (alpha).** APIs may change before 1.0. Sibling project: [WinUI Expand](https://github.com/chambtai-sys/WinUI-Expand) — the app-facing side of spreading WinUI; this repo is the developer-facing library you reference from your own codebase.
 
 ---
